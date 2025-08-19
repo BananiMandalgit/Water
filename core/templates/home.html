@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Hydration Reminder Predictor</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #92bdcf;
+      padding: 20px;
+      max-width: 600px;
+      margin: auto;
+    }
+    h2 {
+      text-align: center;
+      color: #0d1965;
+    }
+    form {
+      display: grid;
+      gap: 12px;
+    }
+    label {
+      font-weight: bold;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    input, select {
+      padding: 8px;
+      border-radius: 4px;
+      border: 1px solid #7a6a6a;
+    }
+    button {
+      background-color: #0077b6;
+      color: white;
+      padding: 10px;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #023e8a;
+    }
+    .result-box {
+      margin: 16px 0;
+      padding: 12px;
+      background-color: #e0f7fa;
+      font-size: 20px;
+      text-align: center;
+      font-family: 'Segoe UI', sans-serif;
+      color: #0077cc;
+    }
+
+  </style>
+</head>
+<body>
+
+  <h2>Hydration Reminder Predictor</h2>
+  {% if prediction %}
+  <div class="result-box">
+    <p><i class="fas fa-glass-water"></i> Next Recommended Water Intake: {{ prediction }} minutes</p>
+  </div>
+{% else %}
+  <div class="result-box">
+    <p>No prediction yet. Please enter your details and click Predict Intake Time.</p>
+  </div>
+{% endif %}
+
+  <form method="POST">
+    {% csrf_token %}
+    <label><i class="fas fa-user"></i> Age:</label>
+    <input type="number" name="age" required>
+
+    <label><i class="fas fa-venus-mars"></i> Gender (0=Female, 1=Male):</label>
+    <input type="number" name="gender" min="0" max="1" required>
+
+    <label><i class="fas fa-weight"></i> Weight (kg):</label>
+    <input type="number" name="weight" required>
+
+    <label><i class="fas fa-ruler-vertical"></i> Height (cm):</label>
+    <input type="number" name="height" required>
+
+    <label><i class="fas fa-temperature-high"></i> Temperature (°C):</label>
+    <input type="number" name="temperature" required>
+
+    <label><i class="fas fa-water"></i> Humidity (%):</label>
+    <input type="number" name="humidity" required>
+
+    <label><i class="fas fa-running"></i> Activity Level:</label>
+    <select name="activity_level" required>
+      <option value="Low">Low</option>
+      <option value="Moderate">Moderate</option>
+      <option value="High">High</option>
+    </select>
+
+    <label><i class="fas fa-stopwatch"></i> Exercise Duration (min):</label>
+    <input type="number" name="exercise_duration" required>
+
+    <label><i class="fas fa-heartbeat"></i> Health Condition:</label>
+    <select name="health_condition" required>
+      <option value="Healthy">Healthy</option>
+      <option value="Chronic Issues">Chronic Issues</option>
+    </select>
+
+    <button type="submit"><i class="fas fa-tint"></i> Predict Intake Time</button>
+  </form>
+
+</body>
+</html>
