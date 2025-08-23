@@ -66,6 +66,13 @@
     <p>No prediction yet. Please enter your details and click Predict Intake Time.</p>
   </div>
 {% endif %}
+  <div style="text-align: center; margin: 24px 0;">
+  <a href="/about/">
+    <button style="background-color: #00b4d8; color: white; padding: 10px 20px; border: none; border-radius: 4px; cursor: pointer;">
+      <i class="fas fa-info-circle"></i> About
+    </button>
+  </a>
+</div>
 
   <form method="POST">
     {% csrf_token %}
@@ -108,3 +115,4 @@
 
 </body>
 </html>
+
