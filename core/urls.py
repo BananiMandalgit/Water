@@ -4,5 +4,6 @@ from core.views import home,about
 # path(url,view_func, url_name)
 urlpatterns = {
     path('',home, name="home"),
-    path('about',about, name = "about" )
+    path('about/',about, name = "about" )
+
 }
